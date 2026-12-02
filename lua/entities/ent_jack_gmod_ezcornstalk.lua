@@ -6,7 +6,7 @@ ENT.Author = "Jackarunda, AdventureBoots"
 ENT.Category = "JMod - EZ Misc."
 ENT.Information = ""
 ENT.Spawnable = false -- For now...
-ENT.Base = "ent_jack_gmod_ezcrop_base"
+ENT.Base = "ent_base_jack_gmod_ezcrop"
 ENT.Model = "models/jmod/props/plants/corn_stalk01.mdl"
 --
 ENT.JModPreferredCarryAngles = Angle(0, 0, 0)
@@ -110,6 +110,10 @@ if(SERVER)then
 	end
 
 	function ENT:Think()
+		self.Helf = self.Helf or 100
+		self.Growth = self.Growth or 0
+		self.Hydration = self.Hydration or 0
+		self.NextGrowThink = self.NextGrowThink or 0
 		if (self.Helf <= 0) then self:Destroy() return end
 		-- Don't check planting status if crop is in the process of being planted
 		if not self.IsPlanting then
