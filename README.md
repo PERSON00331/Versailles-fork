@@ -1,17 +1,27 @@
-## Notice! ##
-This is the Versailles Sandbox Server FORK of JMOD. All credits go to the JMOD dev's for original entities n such
-The reason for this fork is to add additional content.
+# Notice!
 
+This is the **Versailles Sandbox Server (VSS) Fork of JMod**. All credit for the original code goes to the JMod developers.
 
+The purpose of this fork is to introduce additional content to the JMod project.
+
+# Contributing
+
+If you would like to contribute to this project, you can:
+- Open a Pull Request on GitHub.
+- Request contributor through the VSS Discord: https://discord.gg/rw2pHvMpgy (permanent invite, ask Person for further details).
+
+If you're unfamiliar with Git or its other products, we recommend checking out Git Noob for guidance, and this can be located below this document. You can also contribute using Visual Studio Code (VSC) instead of GitHub Desktop.
+
+Thank you for taking the time to read this and for your interest in the project!
+
+**Please Note:** This fork is actively being developed. New content is continuously being added, and existing features are subject to change. Not everything is final, and all content within this fork is subject to change.
+
+Below this message is the complete, unchanged, original JMod readme. Please advise to this as none of the content below is updated to VSS standards or information. You should only be reading the stuff below if you are reading the Git Noob section.
 # The Garry's Mod Additions Pack!
 
 Ha-HA, the fun has been DOUBLED!
 
-# Contributing
 
-If you think you can help, let Jackarunda know in the gmod Discord.
-https://discord.gg/NubWvfwh96
-a
 # Setup for Contribution
 
 You must have a github account, first. You can make one for free.
