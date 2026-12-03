@@ -16,7 +16,8 @@ ENT.JModDontIrradiate = false
 ENT.EZcolorable = false
 ----
 ENT.EZconsumes={
-	JMod.EZ_RESOURCE_TYPES.WATER
+	JMod.EZ_RESOURCE_TYPES.WATER,
+	JMod.EZ_RESOURCE_TYPES.DIRTYWATER
 }
 ENT.NextRefillTime = 0
 --[[ENT.StaticPerfSpecs={
@@ -284,7 +285,7 @@ if(SERVER)then
 	function ENT:OnRemove()
 	end
 
-	function ENT:TryLoadResource(typ, amt)
+	function ENT:TryLoadResource(typ, amt, ply)
 		if(amt <= 0)then return 0 end
 		local Time = CurTime()
 		if (self.NextRefillTime > Time) or (typ == "generic") then return 0 end
@@ -298,6 +299,17 @@ if(SERVER)then
 					Accepted=math.min(Missing,amt)
 					self:SetWater(Aqua+Accepted)
 					self:EmitSound("snds_jack_gmod/liquid_load.ogg", 65, math.random(90, 110))
+				elseif(typ == JMod.EZ_RESOURCE_TYPES.DIRTYWATER)then
+					Accepted = math.min(amt, 1)
+					self:SetWater(math.max(self:GetWater() - 50, 0))
+					self:EmitSound("snds_jack_gmod/liquid_load.ogg", 65, math.random(90, 110))
+					if Accepted > 0 and IsValid(ply) and ply:IsPlayer() then
+						ply:PrintMessage(HUD_PRINTCENTER, "You shouldn't of done that.")
+					end
+					if Accepted > 0 and isfunction(self.Mutate) and math.random(1, 1000) == 1 then
+						self:Mutate()
+						ply:PrintMessage(HUD_PRINTCENTER, "Or maybe you should have. Mutated.")
+					end
 				--[[elseif(typ == JMod.EZ_RESOURCE_TYPES.CHEMICALS)then
 					local Chem = self:GetChemicals()
 					local Missing = self.MaxChemicals - Chem

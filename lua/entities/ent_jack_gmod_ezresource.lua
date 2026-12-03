@@ -166,7 +166,7 @@ if SERVER then
 				end
 
 				local Resource = self:GetResource()
-				local Used = data.HitEntity:TryLoadResource(self.EZsupplies, Resource)
+				local Used = data.HitEntity:TryLoadResource(self.EZsupplies, Resource, JMod.GetEZowner(self))
 
 				if Used > 0 then
 					self:SetEZsupplies(self.EZsupplies, Resource - Used)

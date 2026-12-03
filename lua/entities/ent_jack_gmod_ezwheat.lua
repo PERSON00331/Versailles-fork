@@ -35,7 +35,7 @@ if(SERVER)then
 		self.NextGrowThink = 0
 		self.Mutated = false
 		self.IsPlanting = false
-		self.EZconsumes = {JMod.EZ_RESOURCE_TYPES.WATER}
+		self.EZconsumes = {JMod.EZ_RESOURCE_TYPES.WATER, JMod.EZ_RESOURCE_TYPES.DIRTYWATER}
 		self:UpdateAppearance()
 		local phys = self:GetPhysicsObject()
 		if IsValid(phys) then
