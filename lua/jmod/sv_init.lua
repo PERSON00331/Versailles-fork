@@ -1,4 +1,27 @@
 ﻿JMod.Wind = Vector(0, 0, 0)
+
+function JMod.IsRaining()
+	if SW and isfunction(SW.GetCurrentWeather) then
+		local CurrentWeather = SW.GetCurrentWeather()
+		return CurrentWeather ~= nil and CurrentWeather.Raindrops == true
+	end
+
+	return StormFox and isfunction(StormFox.IsRaining) and StormFox.IsRaining() or false
+end
+
+timer.Create("JMod_PlantRainHydration", 5, 0, function()
+	if not JMod.IsRaining() then return end
+
+	for _, ent in ents.Iterator() do
+		if ent.EZplant and isnumber(ent.Hydration) then
+			ent.Hydration = math.Clamp(ent.Hydration + 1, 0, ent.MaxWater or 100)
+			if ent.LastWateredTime then
+				ent.LastWateredTime = CurTime()
+			end
+		end
+	end
+end)
+
 local force_workshop = CreateConVar("jmod_forceworkshop", 1, {FCVAR_ARCHIVE}, "Force clients to download JMod+its content? (requires a restart upon change)")
 
 if force_workshop:GetBool() then

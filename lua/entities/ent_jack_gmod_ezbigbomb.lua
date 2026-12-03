@@ -17,6 +17,7 @@ ENT.EZguidable = true
 ENT.Model = "models/hunter/blocks/cube05x4x05.mdl"
 ENT.Mass = 300
 ENT.DetSpeed = 1000
+ENT.GroundFuseTime = 10
 ---
 local STATE_BROKEN, STATE_OFF, STATE_ARMED = -1, 0, 1
 

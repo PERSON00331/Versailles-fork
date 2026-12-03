@@ -129,7 +129,7 @@ if SERVER then
 				self:EmitSound("Canister.ImpactHard")
 			end
 
-			local DetTime = 0
+			local DetTime, PlantedInGround = 0, false
 
 			if data.HitEntity == game.GetWorld() then
 				local WorldTr = util.TraceLine({
@@ -181,6 +181,7 @@ if SERVER then
 
 				if WorldTr.HitWorld and not(Constrained) and (AngleDiff > .75) and (OurSpeed * Mass > Hardness * 1000000) then
 					DetTime = math.Rand(.5, 2)
+					PlantedInGround = true
 
 					local Eff = EffectData()
 					Eff:SetOrigin(WorldTr.HitPos)
@@ -211,6 +212,13 @@ if SERVER then
 								self:GetPhysicsObject():EnableMotion(false)
 							end--]]
 							self:GetPhysicsObject():EnableMotion(false)
+							if self.GroundFuseTime and self:GetState() == STATE_ARMED then
+								timer.Simple(self.GroundFuseTime, function()
+									if IsValid(self) and self:GetState() == STATE_ARMED then
+										self:Detonate()
+									end
+								end)
+							end
 						end
 					end)
 
@@ -222,11 +230,13 @@ if SERVER then
 			end
 			
 			if (self:GetState() == STATE_ARMED) and (data.Speed > self.DetSpeed) then
-				timer.Simple(DetTime, function()
-					if IsValid(self) then 
-						self:Detonate()
-					end
-				end)
+				if not (PlantedInGround and self.GroundFuseTime) then
+					timer.Simple(DetTime, function()
+						if IsValid(self) then
+							self:Detonate()
+						end
+					end)
+				end
 
 			elseif (data.Speed > self.Durability * 10) then
 				self:Break()

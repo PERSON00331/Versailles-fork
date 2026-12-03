@@ -9,8 +9,8 @@ ENT.Spawnable = true
 ENT.AdminSpawnable = true
 ENT.AdminOnly = true
 ENT.ModelScale = 5
-ENT.ExplosionScale = 10
-ENT.ThrustForce = 1000000
+ENT.ExplosionScale = 25
+ENT.ThrustForce = 100000000
 
 if CLIENT then
 	function ENT:Initialize()

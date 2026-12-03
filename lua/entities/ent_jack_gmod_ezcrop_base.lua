@@ -8,6 +8,7 @@ ENT.Information = "glhfggwpezpznore"
 ENT.Spawnable = false
 ENT.AdminSpawnable = false
 ENT.NoSitAllowed = true
+ENT.EZplant = true
 ----
 ENT.Model="models/jmod/props/tree0.mdl"
 ENT.Mass=150
@@ -204,7 +205,7 @@ if(SERVER)then
 
 	function ENT:GetWaterProximity()
 		local WaterAround, SelfPos = 0, self:GetPos()
-		if StormFox and StormFox.IsRaining() then return 1 end -- Why do expensive calcs if it's raining?
+		if JMod.IsRaining() then return 1 end -- Why do expensive calcs if it's raining?
 		for i = 1, 50 do
 			local PointToCheck = SelfPos + Vector(math.random(-800, 800), math.random(-800, 800), math.random(0, -500))
 			if (bit.band(util.PointContents(PointToCheck), CONTENTS_WATER) == CONTENTS_WATER) then WaterAround = WaterAround + .1 end

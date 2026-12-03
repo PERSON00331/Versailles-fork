@@ -8,6 +8,7 @@ ENT.Information = ""
 ENT.Spawnable = false -- For now...
 ENT.Base = "ent_base_jack_gmod_ezcrop"
 ENT.Model = "models/jmod/props/plants/corn_stalk01.mdl"
+ENT.EZplant = true
 --
 ENT.JModPreferredCarryAngles = Angle(0, 0, 0)
 ENT.SpawnHeight = 0

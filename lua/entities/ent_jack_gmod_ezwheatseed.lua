@@ -8,6 +8,7 @@ ENT.NoSitAllowed = true
 ENT.Spawnable = true
 ENT.AdminSpawnable = true
 ENT.JModEZstorable = true
+ENT.EZplant = true
 ---
 ENT.EZconsumes = nil
 ENT.JModEZstorable = true
@@ -174,12 +175,7 @@ if SERVER then
 			end
 		elseif State == STATE_BURIED then
 			if not IsValid(self.GroundWeld) then self:Degenerate() end
-			local Water = 0
-			if StormFox and StormFox.IsRaining() then 
-				Water = 5
-				self.LastWateredTime = Time
-			end
-			self.Hydration = math.Clamp(self.Hydration + Water, 0, 100)
+			if JMod.IsRaining() then self.LastWateredTime = Time end
 			if (self.Hydration >= 50 * JMod.Config.ResourceEconomy.WaterRequirementMult) then
 				self:SetState(STATE_GERMINATING)
 				self:SetColor(Color(150, 150, 150))
