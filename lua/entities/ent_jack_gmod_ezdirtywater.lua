@@ -24,6 +24,10 @@ ENT.BreakNoise = "Plastic_Barrel.Break"
 --ENT.Hint="coolant"
 ---
 if SERVER then
+	resource.AddFile("materials/ez_resource_icons/dirtywater.png")
+	resource.AddFile("materials/ez_resource_icons/dirtywater smol.png")
+	resource.AddFile("materials/entities/ent_jack_gmod_ezdirtywater.png")
+-- ^^ testfix for dirtywater hologram missing texture, im going to bed, idk if this was needed or not
 	function ENT:UseEffect(pos, ent)
 		local FX = EffectData()
 		FX:SetOrigin(pos)
